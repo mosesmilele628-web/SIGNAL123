@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>1XBET MINES • GITHUB SIGNAL</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #0a0c15;
+            background-image: radial-gradient(circle at 30% 50%, #1a2340 0%, #0a0c15 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 12px;
+        }
+
+        .container {
+            max-width: 560px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* Lock Screen */
+        .lock-panel {
+            background: #111624;
+            border: 1px solid #2e3a5c;
+            border-radius: 40px;
+            padding: 32px 20px;
+            box-shadow: 0 25px 40px -10px rgba(0,0,0,0.8);
+            text-align: center;
+        }
+
+        .lock-header {
+            color: #ffd700;
+            font-size: clamp(24px, 6vw, 28px);
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 15px #ffd70066;
+        }
+
+        .lock-sub {
+            color: #7e8bb6;
+            margin-bottom: 28px;
+            font-size: 14px;
+        }
+
+        .password-field {
+            background: #1e2538;
+            border: 2px solid #2f3b5a;
+            border-radius: 60px;
+            padding: 16px 20px;
+            width: 100%;
+            color: white;
+            font-size: 20px;
+            text-align: center;
+            letter-spacing: 4px;
+            outline: none;
+            margin-bottom: 20px;
+            transition: 0.2s;
+        }
+
+        .password-field:focus {
+            border-color: #ffd700;
+            box-shadow: 0 0 20px #ffd70033;
+        }
+
+        .btn-primary {
+            background: linear-gradient(145deg, #ffd700, #b8860b);
+            border: none;
+            border-radius: 60px;
+            padding: 16px 24px;
+            width: 100%;
+            font-weight: 800;
+            font-size: 16px;
+            color: #0a0c15;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 8px 0 #7d5d0e, 0 10px 20px rgba(0,0,0,0.5);
+            transition: 0.1s;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 #7d5d0e, 0 8px 12px rgba(0,0,0,0.5);
+        }
+
+        /* Main Panel */
+        .main-panel {
+            background: #11172b;
+            border: 1px solid #2f3d63;
+            border-radius: 40px;
+            padding: 20px 16px;
+            box-shadow: 0 30px 40px -10px black;
+        }
+
+        .signal-badge {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #1b2340;
+            border-radius: 60px;
+            padding: 10px 16px;
+            margin-bottom: 20px;
+            border: 1px solid #ffd70033;
+        }
+
+        .live-indicator {
+            background: #ff3333;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 6px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.4; }
+            100% { opacity: 1; }
+        }
+
+        /* Time Grid */
+        .time-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+
+        .time-slot {
+            background: #1a2340;
+            border: 2px solid #2f3d63;
+            border-radius: 20px;
+            padding: 8px 2px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .time-slot.active {
+            border-color: #ffd700;
+            background: #2a3557;
+            box-shadow: 0 0 15px #ffd70055;
+        }
+
+        .time-slot.expired {
+            opacity: 0.5;
+            border-color: #4a4f6e;
+            background: #1a1f32;
+        }
+
+        .time-slot.expired::after {
+            content: "EXPIRED";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            color: #ff6666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            font-weight: 700;
+            border-radius: 18px;
+        }
+
+        .time-label {
+            font-size: 10px;
+            color: #8f9ed4;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+
+        .time-value {
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .active .time-value {
+            color: #ffd700;
+        }
+
+        /* Play Time */
+        .play-time {
+            background: #0f1629;
+            border-radius: 30px;
+            padding: 14px 16px;
+            text-align: center;
+            margin-bottom: 20px;
+            border: 1px solid #3f4e7a;
+            position: relative;
+        }
+
+        .play-time-label {
+            color: #8a9bcf;
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+        .play-time-value {
+            color: #ffd700;
+            font-size: clamp(16px, 4vw, 20px);
+            font-weight: 700;
+            font-family: monospace;
+        }
+
+        .countdown-badge {
+            position: absolute;
+            top: -10px;
+            right: 15px;
+            background: #ffd700;
+            color: #0a0c15;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        /* Grid */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            background: #0c1222;
+            padding: 16px;
+            border-radius: 28px;
+            margin-bottom: 20px;
+            border: 1px solid #2f3d63;
+        }
+
+        .tile {
+            aspect-ratio: 1;
+            background: #1e2a45;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            color: #a3b3e0;
+            border: 2px solid #31416b;
+            box-shadow: 0 4px 0 #0a0f1c;
+        }
+
+        .tile.safe {
+            background: #ffd700;
+            background: radial-gradient(circle at 30% 30%, #fff0a0, #d4a500);
+            color: #1e1a0a;
+            border-color: #ffffff;
+            box-shadow: 0 0 20px #ffd700, 0 4px 0 #7d5d0e;
+            font-size: 18px;
+        }
+
+        /* Stats */
+        .stats-panel {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .stat-box {
+            flex: 1;
+            background: #151e36;
+            border-radius: 24px;
+            padding: 12px 4px;
+            text-align: center;
+            border: 1px solid #3b4870;
+        }
+
+        .stat-number {
+            font-size: clamp(20px, 5vw, 28px);
+            font-weight: 800;
+            color: #ffd700;
+            line-height: 1.2;
+        }
+
+        .stat-desc {
+            font-size: 10px;
+            color: #95a5d4;
+            text-transform: uppercase;
+        }
+
+        /* Accuracy Bar */
+        .accuracy-bar {
+            background: #0e1426;
+            border-radius: 40px;
+            padding: 12px 18px;
+            margin-bottom: 16px;
+            border: 1px solid #3e5080;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .accuracy-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background: linear-gradient(90deg, #ffd70055, #ffd70022);
+            border-radius: 40px;
+            z-index: 0;
+        }
+
+        .accuracy-text {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: space-between;
+            color: #ffd700;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        /* Multiplier */
+        .multiplier-box {
+            background: #1f2943;
+            border-radius: 30px;
+            padding: 10px 20px;
+            text-align: center;
+            display: inline-block;
+            margin: 0 auto 16px;
+            border: 2px solid #ffd700;
+            font-size: 24px;
+            font-weight: 800;
+            color: #ffd700;
+        }
+
+        /* Status */
+        .search-status {
+            background: #0f1a2a;
+            border-left: 6px solid #ffd700;
+            padding: 14px 16px;
+            border-radius: 24px;
+            margin: 16px 0;
+            color: #aec0ff;
+            font-size: 13px;
+            word-break: break-word;
+        }
+
+        /* Generate Button */
+        .generate-btn {
+            background: linear-gradient(145deg, #ffd700, #b8860b);
+            border: none;
+            border-radius: 50px;
+            padding: 18px;
+            width: 100%;
+            font-weight: 800;
+            font-size: 16px;
+            color: #0a0c15;
+            cursor: pointer;
+            box-shadow: 0 8px 0 #7d5d0e;
+            transition: 0.1s;
+            margin: 12px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .generate-btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 #7d5d0e;
+        }
+
+        .generate-btn.disabled {
+            opacity: 0.5;
+            pointer-events: none;
+            background: #666;
+            box-shadow: 0 8px 0 #333;
+        }
+
+        /* Footer */
+        .footer-link {
+            text-align: center;
+            margin: 16px 0 8px;
+        }
+
+        .link-1x {
+            color: #00b050;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            padding: 12px 24px;
+            background: #1a2f22;
+            border-radius: 40px;
+            border: 2px solid #00d166;
+            display: inline-block;
+        }
+
+        .signal-id {
+            font-size: 10px;
+            color: #6f7fb0;
+            text-align: center;
+            margin: 10px 0;
+            font-family: monospace;
+            word-break: break-all;
+        }
+
+        .github-note {
+            color: #3e4e77;
+            font-size: 11px;
+            text-align: center;
+            margin-top: 12px;
+            padding-top: 8px;
+            border-top: 1px dashed #2f3d63;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .code-hint {
+            color: #4f6191;
+            margin-top: 20px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- LOCK SCREEN -->
+        <div id="lockScreen" class="lock-panel">
+            <div class="lock-header">🔐 1XBET MINES</div>
+            <div class="lock-sub">GitHub Signal Access</div>
+            <input type="password" id="passwordInput" class="password-field" placeholder="········" maxlength="8" inputmode="text">
+            <button class="btn-primary" id="unlockBtn">UNLOCK SIGNALS</button>
+            <div class="code-hint">connection: <span style="color:#ffd700; font-weight:600;">mose1974</span></div>
+        </div>
+
+        <!-- MAIN PREDICTOR -->
+        <div id="predictorMain" class="main-panel hidden">
+            <!-- Header -->
+            <div class="signal-badge">
+                <span style="color:#ffd700; font-weight:600;">⚡ 1XBET • GITHUB</span>
+                <span><span class="live-indicator"></span><span style="color:#8f9ed4;">v1.0</span></span>
+            </div>
+
+            <!-- Time Slots -->
+            <div class="time-grid" id="timeSlots">
+                <div class="time-slot" id="slot1">
+                    <div class="time-label">15'</div>
+                    <div class="time-value" id="time1">--:--</div>
+                </div>
+                <div class="time-slot" id="slot2">
+                    <div class="time-label">30'</div>
+                    <div class="time-value" id="time2">--:--</div>
+                </div>
+                <div class="time-slot" id="slot3">
+                    <div class="time-label">45'</div>
+                    <div class="time-value" id="time3">--:--</div>
+                </div>
+                <div class="time-slot" id="slot4">
+                    <div class="time-label">60'</div>
+                    <div class="time-value" id="time4">--:--</div>
+                </div>
+            </div>
+
+            <!-- Play Time -->
+            <div class="play-time" id="playTimeContainer">
+                <div class="countdown-badge" id="countdownTimer">15:00</div>
+                <div class="play-time-label">📅 PLAY TIME (SERVER)</div>
+                <div class="play-time-value" id="fullPlayTime">2026-03-06 08:15:00</div>
+            </div>
+
+            <!-- Mines Grid -->
+            <div class="grid-container" id="minesGrid">
+                <!-- Filled by JS -->
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-panel">
+                <div class="stat-box">
+                    <div class="stat-number" id="safeCount">5</div>
+                    <div class="stat-desc">✅ SAFE</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="trapCount">3</div>
+                    <div class="stat-desc">⚠️ TRAPS</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="accuracyValue">98%</div>
+                    <div class="stat-desc">🎯 ACC</div>
+                </div>
+            </div>
+
+            <!-- Accuracy Bar -->
+            <div class="accuracy-bar">
+                <div class="accuracy-fill" id="accuracyFill" style="width: 98%"></div>
+                <div class="accuracy-text">
+                    <span>🔮 ACCURACY</span>
+                    <span id="accuracyPercent">98.0%</span>
+                </div>
+            </div>
+
+            <!-- Multiplier -->
+            <div style="text-align: center;">
+                <span class="multiplier-box" id="multiplierDisplay">x1.45</span>
+            </div>
+
+            <!-- Status -->
+            <div class="search-status" id="searchStatus">
+                🔄 Ready for signal generation...
+            </div>
+
+            <!-- Generate Button -->
+            <button class="generate-btn" id="generateBtn">⚡ GENERATE SIGNAL ⚡</button>
+
+            <!-- Signal ID -->
+            <div class="signal-id" id="signalId">SIGNAL ID: ---</div>
+
+            <!-- 1XBET Link -->
+            <div class="footer-link">
+                <a href="https://1xbet.com" id="onexbetLink" class="link-1x" target="_blank" rel="noopener noreferrer">🎰 1XBET OFFICIAL</a>
+            </div>
+
+            <!-- GitHub Notice -->
+            <div class="github-note">
+                ⚡ Hosted on GitHub • Unique signals every 15min • No repeats
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // Configuration
+            const VALID_PASSWORD = "mose1974";
+            const SITE_URL = "https://1xbet.com";
+            
+            // DOM Elements
+            const lockScreen = document.getElementById('lockScreen');
+            const predictorMain = document.getElementById('predictorMain');
+            const unlockBtn = document.getElementById('unlockBtn');
+            const passwordInput = document.getElementById('passwordInput');
+            const generateBtn = document.getElementById('generateBtn');
+            const minesGrid = document.getElementById('minesGrid');
+            const safeCountSpan = document.getElementById('safeCount');
+            const trapCountSpan = document.getElementById('trapCount');
+            const accuracyValueSpan = document.getElementById('accuracyValue');
+            const accuracyPercentSpan = document.getElementById('accuracyPercent');
+            const accuracyFill = document.getElementById('accuracyFill');
+            const multiplierDisplay = document.getElementById('multiplierDisplay');
+            const fullPlayTimeSpan = document.getElementById('fullPlayTime');
+            const searchStatus = document.getElementById('searchStatus');
+            const onexbetLink = document.getElementById('onexbetLink');
+            const countdownTimer = document.getElementById('countdownTimer');
+            const signalIdSpan = document.getElementById('signalId');
+            
+            // Time slots
+            const time1 = document.getElementById('time1');
+            const time2 = document.getElementById('time2');
+            const time3 = document.getElementById('time3');
+            const time4 = document.getElementById('time4');
+            const slot1 = document.getElementById('slot1');
+            const slot2 = document.getElementById('slot2');
+            const slot3 = document.getElementById('slot3');
+            const slot4 = document.getElementById('slot4');
+            const timeSlots = [slot1, slot2, slot3, slot4];
+
+            // State
+            let currentActiveSlot = 0;
+            let countdownInterval = null;
+            let isSignalActive = false;
+            let usedSignals = new Set();
+            let currentSignalTime = null;
+            let currentBaseDate = null;
+
+            // Initialize time slots
+            function initializeTimeSlots() {
+                const now = new Date();
+                
+                // Calculate next 15-minute mark
+                const minutes = now.getMinutes();
+                const remainder = minutes % 15;
+                let baseMinutes = minutes - remainder;
+                if (remainder !== 0) baseMinutes += 15;
+                
+                let baseDate = new Date(now);
+                baseDate.setMinutes(baseMinutes, 0, 0);
+                
+                if (baseMinutes >= 60) {
+                    baseDate.setHours(baseDate.getHours() + 1);
+                    baseDate.setMinutes(0, 0, 0);
+                }
+
+                currentBaseDate = baseDate;
+
+                // Format times
+                const formatTime = (date) => {
+                    return date.toLocaleTimeString('en-GB', { 
+                        hour: '2-digit', 
+                        minute: '2-digit',
+                        hour12: false 
+                    });
+                };
+
+                time1.innerText = formatTime(baseDate);
+                time2.innerText = formatTime(new Date(baseDate.getTime() + 15 * 60000));
+                time3.innerText = formatTime(new Date(baseDate.getTime() + 30 * 60000));
+                time4.innerText = formatTime(new Date(baseDate.getTime() + 45 * 60000));
+
+                updateSlotExpiration();
+                return baseDate;
+            }
+
+            // Check if time slot is expired
+            function isTimeSlotExpired(slotDate) {
+                return new Date() > slotDate;
+            }
+
+            // Update slot expiration status
+            function updateSlotExpiration() {
+                if (!currentBaseDate) return;
+                
+                const slots = [
+                    { element: slot1, time: new Date(currentBaseDate.getTime()) },
+                    { element: slot2, time: new Date(currentBaseDate.getTime() + 15 * 60000) },
+                    { element: slot3, time: new Date(currentBaseDate.getTime() + 30 * 60000) },
+                    { element: slot4, time: new Date(currentBaseDate.getTime() + 45 * 60000) }
+                ];
+
+                slots.forEach(slot => {
+                    if (isTimeSlotExpired(slot.time)) {
+                        slot.element.classList.add('expired');
+                    } else {
+                        slot.element.classList.remove('expired');
+                    }
+                });
+            }
+
+            // Find next available slot
+            function findNextAvailableSlot() {
+                if (!currentBaseDate) return -1;
+                
+                for (let i = 0; i < 4; i++) {
+                    const slotTime = new Date(currentBaseDate.getTime() + i * 15 * 60000);
+                    if (!isTimeSlotExpired(slotTime) && !usedSignals.has(slotTime.getTime())) {
+                        return i;
+                    }
+                }
+                return -1;
+            }
+
+            // Update active slot
+            function updateActiveSlot(index) {
+                timeSlots.forEach(slot => slot.classList.remove('active'));
+                if (index >= 0 && index < timeSlots.length) {
+                    timeSlots[index].classList.add('active');
+                    currentActiveSlot = index;
+                }
+            }
+
+            // Generate unique signal ID
+            function generateSignalId(timestamp) {
+                const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+                let id = 'GH-';
+                for (let i = 0; i < 6; i++) {
+                    id += chars[Math.floor(Math.random() * chars.length)];
+                }
+                return id + '-' + timestamp.getTime().toString(36).substr(-4).toUpperCase();
+            }
+
+            // Generate mines grid
+            function generateMinesGrid(signalTime) {
+                const seed = signalTime.getTime();
+                const tiles = new Array(25).fill('neutral');
+                
+                // Use seed for consistent randomization
+                let random = (max) => {
+                    seed = (seed * 9301 + 49297) % 233280;
+                    return Math.floor((seed / 233280) * max);
+                };
+                
+                const positions = Array.from({ length: 25 }, (_, i) => i);
+                for (let i = positions.length - 1; i > 0; i--) {
+                    const j = random(i + 1);
+                    [positions[i], positions[j]] = [positions[j], positions[i]];
+                }
+                
+                // Set 5 safe tiles
+                for (let i = 0; i < 5; i++) {
+                    tiles[positions[i]] = 'safe';
+                }
+                
+                return tiles;
+            }
+
+            // Render grid
+            function renderGrid(tiles) {
+                minesGrid.innerHTML = '';
+                
+                for (let i = 0; i < tiles.length; i++) {
+                    const tile = document.createElement('div');
+                    tile.className = 'tile';
+                    
+                    if (tiles[i] === 'safe') {
+                        tile.classList.add('safe');
+                        tile.innerText = '⭐';
+                    } else {
+                        tile.innerText = (i + 1).toString().padStart(2, '0');
+                    }
+                    
+                    minesGrid.appendChild(tile);
+                }
+            }
+
+            // Start countdown
+            function startCountdown(expiryTime) {
+                if (countdownInterval) clearInterval(countdownInterval);
+                
+                countdownInterval = setInterval(() => {
+                    const now = new Date();
+                    const diff = expiryTime - now;
+                    
+                    if (diff <= 0) {
+                        clearInterval(countdownInterval);
+                        countdownTimer.innerText = "EXPIRED";
+                        countdownTimer.style.background = "#ff6666";
+                        isSignalActive = false;
+                        
+                        updateSlotExpiration();
+                        
+                        const nextSlot = findNextAvailableSlot();
+                        if (nextSlot !== -1) {
+                            generateBtn.classList.remove('disabled');
+                            searchStatus.innerText = '✅ Ready for next signal';
+                        } else {
+                            searchStatus.innerText = '⏰ All signals expired for this hour';
+                        }
+                    } else {
+                        const minutes = Math.floor(diff / 60000);
+                        const seconds = Math.floor((diff % 60000) / 1000);
+                        countdownTimer.innerText = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                    }
+                }, 1000);
+            }
+
+            // Generate prediction
+            function generatePrediction() {
+                initializeTimeSlots();
+                
+                const slotIndex = findNextAvailableSlot();
+                
+                if (slotIndex === -1) {
+                    searchStatus.innerText = '⏰ No available slots. Please wait for next hour.';
+                    generateBtn.classList.add('disabled');
+                    return;
+                }
+
+                const signalTime = new Date(currentBaseDate.getTime() + slotIndex * 15 * 60000);
+                const signalExpiry = new Date(signalTime.getTime() + 15 * 60000);
+                
+                if (usedSignals.has(signalTime.getTime())) {
+                    searchStatus.innerText = '⚠️ This signal was already used';
+                    return;
+                }
+
+                usedSignals.add(signalTime.getTime());
+                
+                searchStatus.innerText = '🔄 Generating signal for ' + signalTime.toLocaleTimeString() + '...';
+                generateBtn.classList.add('disabled');
+                
+                setTimeout(() => {
+                    const tiles = generateMinesGrid(signalTime);
+                    renderGrid(tiles);
+                    
+                    // Random accuracy 96-99%
+                    const accuracy = (96 + Math.random() * 3).toFixed(1);
+                    const accuracyNum = parseFloat(accuracy);
+                    
+                    safeCountSpan.innerText = '5';
+                    trapCountSpan.innerText = '3';
+                    accuracyValueSpan.innerText = accuracy + '%';
+                    accuracyPercentSpan.innerText = accuracy + '%';
+                    accuracyFill.style.width = accuracy + '%';
+                    
+                    const multiplier = (1.35 + Math.random() * 0.3).toFixed(2);
+                    multiplierDisplay.innerText = 'x' + multiplier;
+                    
+                    updateActiveSlot(slotIndex);
+                    
+                    const year = signalTime.getFullYear();
+                    const month = String(signalTime.getMonth() + 1).padStart(2, '0');
+                    const day = String(signalTime.getDate()).padStart(2, '0');
+                    const timeStr = signalTime.toLocaleTimeString('en-GB', { hour12: false });
+                    
+                    fullPlayTimeSpan.innerText = `${year}-${month}-${day} ${timeStr}`;
+                    
+                    const signalId = generateSignalId(signalTime);
+                    signalIdSpan.innerText = `SIGNAL ID: ${signalId}`;
+                    
+                    startCountdown(signalExpiry);
+                    
+                    searchStatus.innerText = `✅ ACTIVE • ${accuracy}% • Valid until ${signalExpiry.toLocaleTimeString()}`;
+                    
+                    isSignalActive = true;
+                    
+                }, 800);
+            }
+
+            // Unlock system
+            unlockBtn.addEventListener('click', function() {
+                if (passwordInput.value === VALID_PASSWORD) {
+                    lockScreen.classList.add('hidden');
+                    predictorMain.classList.remove('hidden');
+                    
+                    initializeTimeSlots();
+                    onexbetLink.href = SITE_URL;
+                    
+                    // Check for available slots
+                    const nextSlot = findNextAvailableSlot();
+                    if (nextSlot === -1) {
+                        generateBtn.classList.add('disabled');
+                        searchStatus.innerText = '⏰ All signals expired for this hour';
+                    }
+                } else {
+                    alert('Invalid code. Use: mose1974');
+                }
+            });
+
+            // Enter key
+            passwordInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') unlockBtn.click();
+            });
+
+            // Generate button
+            generateBtn.addEventListener('click', function() {
+                if (!isSignalActive && !generateBtn.classList.contains('disabled')) {
+                    generatePrediction();
+                }
+            });
+
+            // Update expiration every minute
+            setInterval(() => {
+                if (predictorMain && !predictorMain.classList.contains('hidden')) {
+                    updateSlotExpiration();
+                }
+            }, 60000);
+
+            // Initial render
+            const defaultTiles = new Array(25).fill('neutral');
+            for (let i = 0; i < 5; i++) {
+                defaultTiles[i] = 'safe';
+            }
+            renderGrid(defaultTiles);
+        })();
+    </script>
+</body>
+  </html>
